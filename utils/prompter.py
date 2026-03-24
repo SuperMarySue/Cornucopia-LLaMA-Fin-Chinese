@@ -25,7 +25,7 @@ class Prompter(object):
         if not osp.exists(file_name):
             raise ValueError("Can't read {}".format(file_name))
 
-        with open(file_name) as fp:
+        with open(file_name, encoding='utf-8') as fp:
             self.template = json.load(fp)
         if self._verbose:
             print("Chose prompt template {0}: {1}".format(template_name, self.template['description']))
